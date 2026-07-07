@@ -27,7 +27,7 @@ export default function CodePlanetHome() {
     <GameProvider>
       <main className="h-screen w-screen flex flex-col bg-slate-50 overflow-hidden font-sans">
       {/* Top Navbar */}
-      <header className="h-16 bg-white/80 backdrop-blur-md border-b border-slate-200/60 flex items-center justify-between px-6 shrink-0 z-20 shadow-sm relative">
+      <header className="h-16 bg-white/80  border-b border-slate-200/60 flex items-center justify-between px-6 shrink-0 z-20 shadow-sm relative">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-xl flex items-center justify-center shadow-md shadow-indigo-200">
             <Binary className="text-white" size={20} strokeWidth={2.5} />

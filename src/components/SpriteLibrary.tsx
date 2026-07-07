@@ -108,7 +108,7 @@ export function SpriteLibrary() {
                 )}
                 
                 {/* Name Bar */}
-                <div className="absolute bottom-0 inset-x-0 bg-slate-900/60 backdrop-blur-sm text-white text-[10px] truncate px-1.5 py-0.5 text-center font-medium">
+                <div className="absolute bottom-0 inset-x-0 bg-slate-900/60  text-white text-[10px] truncate px-1.5 py-0.5 text-center font-medium">
                   {sprite.name}
                 </div>
                 

@@ -12,7 +12,7 @@ export function GameStage() {
   return (
     <div className="w-full h-full flex flex-col bg-white rounded-2xl shadow-sm border border-slate-200/60 overflow-hidden relative">
       {/* Stage Toolbar */}
-      <div className="h-14 bg-white/80 backdrop-blur-sm border-b border-slate-200/60 flex items-center justify-between px-5 shrink-0 z-10">
+      <div className="h-14 bg-white/80  border-b border-slate-200/60 flex items-center justify-between px-5 shrink-0 z-10">
         <h2 className="text-sm font-extrabold text-slate-800 tracking-wide">预览舞台 <span className="text-slate-400 font-medium ml-1">Stage</span></h2>
         <div className="flex items-center gap-2">
           <button 
