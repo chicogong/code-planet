@@ -10,44 +10,48 @@ export function GameStage() {
   const { spriteState, isRunning, runCode, stopCode } = useGameContext();
 
   return (
-    <div className="w-full h-full flex flex-col bg-white rounded-2xl shadow-sm border border-slate-200/60 overflow-hidden relative">
+    <div className="w-full h-full flex flex-col bg-slate-900 rounded-2xl shadow-2xl border border-slate-700 overflow-hidden relative z-10">
       {/* Stage Toolbar */}
-      <div className="h-14 bg-white/80  border-b border-slate-200/60 flex items-center justify-between px-5 shrink-0 z-10">
-        <h2 className="text-sm font-extrabold text-slate-800 tracking-wide">预览舞台 <span className="text-slate-400 font-medium ml-1">Stage</span></h2>
+      <div className="h-12 bg-slate-800/80 border-b border-slate-700 flex items-center justify-between px-4 shrink-0 z-10">
+        <h2 className="text-xs font-bold text-slate-300 tracking-wider uppercase flex items-center gap-2">
+          <span className="w-2 h-2 rounded-full bg-indigo-500"></span>
+          Preview Stage
+        </h2>
         <div className="flex items-center gap-2">
           <button 
             onClick={runCode}
             disabled={isRunning}
             className={cn(
-              "w-9 h-9 rounded-full flex items-center justify-center transition-all shadow-sm",
+              "w-8 h-8 rounded-lg flex items-center justify-center transition-all",
               isRunning 
-                ? "bg-slate-100 text-slate-300 cursor-not-allowed border border-slate-200" 
-                : "bg-gradient-to-b from-emerald-400 to-emerald-500 text-white hover:from-emerald-500 hover:to-emerald-600 hover:shadow-md hover:-translate-y-0.5 active:translate-y-0"
+                ? "bg-slate-800 text-slate-600 cursor-not-allowed" 
+                : "bg-emerald-500/20 text-emerald-400 hover:bg-emerald-500/30 hover:text-emerald-300 active:scale-95"
             )}
           >
-            <Play size={16} fill="currentColor" className={isRunning ? "" : "ml-0.5"} />
+            <Play size={14} fill="currentColor" className={isRunning ? "" : "ml-0.5"} />
           </button>
           <button 
             onClick={stopCode}
             disabled={!isRunning}
             className={cn(
-              "w-9 h-9 rounded-full flex items-center justify-center transition-all shadow-sm",
+              "w-8 h-8 rounded-lg flex items-center justify-center transition-all",
               !isRunning 
-                ? "bg-slate-100 text-slate-300 cursor-not-allowed border border-slate-200" 
-                : "bg-gradient-to-b from-rose-400 to-rose-500 text-white hover:from-rose-500 hover:to-rose-600 hover:shadow-md hover:-translate-y-0.5 active:translate-y-0"
+                ? "bg-slate-800 text-slate-600 cursor-not-allowed" 
+                : "bg-rose-500/20 text-rose-400 hover:bg-rose-500/30 hover:text-rose-300 active:scale-95"
             )}
           >
-            <Square size={14} fill="currentColor" />
+            <Square size={12} fill="currentColor" />
           </button>
         </div>
       </div>
       
-      {/* The Actual Stage */}
+      {/* The Actual Stage (Blueprint Grid) */}
       <div 
-        className="flex-1 bg-slate-50 relative overflow-hidden flex items-center justify-center shadow-inner"
+        className="flex-1 bg-slate-950 relative overflow-hidden flex items-center justify-center shadow-inner"
         style={{
-          backgroundImage: 'radial-gradient(circle at 2px 2px, rgba(148, 163, 184, 0.25) 1px, transparent 0)',
-          backgroundSize: '24px 24px'
+          backgroundImage: 'linear-gradient(rgba(99, 102, 241, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(99, 102, 241, 0.1) 1px, transparent 1px)',
+          backgroundSize: '30px 30px',
+          backgroundPosition: '-1px -1px'
         }}
       >
         {/* Render Sprite */}
@@ -63,18 +67,18 @@ export function GameStage() {
                 initial={{ opacity: 0, y: 10, scale: 0.9 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.9 }}
-                className="absolute -top-16 left-1/2 -translate-x-1/2 bg-white px-4 py-2 rounded-2xl shadow-lg border border-slate-200 text-slate-700 font-bold whitespace-nowrap z-10"
+                className="absolute -top-16 left-1/2 -translate-x-1/2 bg-indigo-500 px-4 py-2 rounded-2xl shadow-lg border border-indigo-400 text-white font-bold whitespace-nowrap z-10"
               >
                 {spriteState.speech}
                 {/* Arrow */}
-                <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-4 h-4 bg-white border-b border-r border-slate-200 rotate-45" />
+                <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-4 h-4 bg-indigo-500 border-b border-r border-indigo-400 rotate-45" />
               </motion.div>
             )}
           </AnimatePresence>
 
           {/* Sprite Character */}
           <motion.div 
-            className="w-20 h-20 bg-white rounded-3xl shadow-sm border-2 border-indigo-200 flex items-center justify-center text-4xl select-none relative z-0 overflow-hidden"
+            className="w-24 h-24 bg-white/5 rounded-3xl shadow-[0_0_30px_rgba(99,102,241,0.2)] border border-indigo-500/30 flex items-center justify-center text-5xl select-none relative z-0 overflow-hidden"
             animate={{ rotate: spriteState.direction }}
             transition={{ type: "spring", stiffness: 300, damping: 20 }}
           >
@@ -82,7 +86,7 @@ export function GameStage() {
               // eslint-disable-next-line @next/next/no-img-element
               <img src={spriteState.imageUrl} alt="Sprite" className="w-full h-full object-cover" />
             ) : (
-              "🤖"
+              "🚀"
             )}
           </motion.div>
         </motion.div>
