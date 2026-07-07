@@ -1,36 +1,32 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Code Planet 🪐
 
-## Getting Started
+> 把故事和卡片变成可以玩的互动作品，培养顺序、条件、循环和调试思维。
 
-First, run the development server:
+Code Planet（编程星球）是 **[Aimake Universe（爱创星球）](https://aimake.cc)** 旗下的开源青少年编程工具。我们基于无后端的纯本地架构，结合 Blockly 积木和无数据库的 URL Hash 分享方案，为 7 岁以上儿童提供极简的游戏开发体验。
+
+## 🌟 核心特色
+
+- **基于 Blockly**: 直观的积木式拖拽编程，快速掌握事件、控制流与变量。
+- **URL Hash 无服务器分享**: 创作完游戏后无需保存数据库，整个代码和状态压缩在链接中，复制即可直接发给朋友玩。
+- **本地优先与无界漫游**: 所有素材和组件完全跑在本地浏览器，安全、纯净。
+
+## 🚀 快速启动
+
+本应用使用 Next.js 15+ (App Router) 构建。
 
 ```bash
+# 安装依赖
+npm install
+
+# 启动开发服务器
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+在浏览器中打开 [http://localhost:3000](http://localhost:3000) 即可预览。
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🤝 参与贡献
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+你可以自由开发新的 Blockly 积木块或游戏画布引擎。请遵循仓库根目录的全局 `AGENTS.md` 规范。
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+*© 2026 Aimake Labs. Built with AI & Love.*
