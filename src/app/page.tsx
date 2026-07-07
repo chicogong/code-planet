@@ -4,7 +4,7 @@ import { BlocklyWorkspace } from "@/components/BlocklyWorkspace";
 import { GameStage } from "@/components/GameStage";
 import { SpriteLibrary } from "@/components/SpriteLibrary";
 import { GameProvider } from "@/lib/gameContext";
-import { Binary, Home, Share2, CheckCircle2, Terminal } from "lucide-react";
+import { Home, Share2, CheckCircle2, Terminal } from "lucide-react";
 import dynamic from "next/dynamic";
 import { useState } from "react";
 

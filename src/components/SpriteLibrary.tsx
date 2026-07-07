@@ -13,7 +13,7 @@ const SAMPLE_SPRITES = [
 ];
 
 export function SpriteLibrary() {
-  const { spriteState, updateSpriteState } = useGameContext();
+  const { spriteState, setSpriteImage } = useGameContext();
 
   return (
     <div className="bg-slate-900 rounded-2xl shadow-xl border border-slate-700 flex flex-col overflow-hidden h-[240px]">
@@ -32,7 +32,7 @@ export function SpriteLibrary() {
             return (
               <button
                 key={sprite.id}
-                onClick={() => updateSpriteState({ imageUrl: sprite.url })}
+                onClick={() => setSpriteImage(sprite.url)}
                 className={cn(
                   "group relative aspect-square rounded-xl border flex flex-col items-center justify-center overflow-hidden transition-all",
                   isSelected 
