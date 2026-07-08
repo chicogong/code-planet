@@ -1,10 +1,18 @@
 "use client";
 
+type HubMessage = {
+  type: string;
+  action: string;
+  key: string;
+  payload?: unknown;
+  id: string;
+};
+
 export class AimakeHubClient {
   private iframe: HTMLIFrameElement | null = null;
   private isReady = false;
-  private messageQueue: any[] = [];
-  private callbacks = new Map<string, Function>();
+  private messageQueue: HubMessage[] = [];
+  private callbacks = new Map<string, (value: unknown) => void>();
 
   // Use the local hub for development, and the production hub otherwise
   private hubUrl = process.env.NODE_ENV === "development" 
@@ -20,7 +28,6 @@ export class AimakeHubClient {
     document.body.appendChild(this.iframe);
 
     window.addEventListener("message", (e) => {
-      // Allow localhost or aimake.cc
       if (!e.origin.includes("localhost") && !e.origin.includes("aimake.cc") && !e.origin.includes("vercel.app")) return;
       
       const data = e.data;
@@ -46,7 +53,7 @@ export class AimakeHubClient {
       }
   }
 
-  private send(action: string, key: string, payload?: any): Promise<any> {
+  private send(action: string, key: string, payload?: unknown): Promise<unknown> {
     return new Promise((resolve) => {
       const id = Math.random().toString(36).substring(7);
       this.callbacks.set(id, resolve);
@@ -60,11 +67,11 @@ export class AimakeHubClient {
     });
   }
 
-  public setItem(key: string, value: any): Promise<void> {
-    return this.send("SET", key, value);
+  public setItem(key: string, value: unknown): Promise<void> {
+    return this.send("SET", key, value) as Promise<void>;
   }
 
-  public getItem(key: string): Promise<any> {
+  public getItem(key: string): Promise<unknown> {
     return this.send("GET", key);
   }
 }
