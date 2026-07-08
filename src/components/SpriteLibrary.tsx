@@ -25,7 +25,9 @@ export function SpriteLibrary() {
   const handleFetchFromHub = async () => {
     setIsFetching(true);
     try {
-      const data = await aimakeHub?.getItem("cross_planet_sprite");
+      const rawData = await aimakeHub?.getItem("cross_planet_sprite");
+      const data = rawData as { url?: string; name?: string } | undefined;
+      
       if (data && data.url) {
         // Check if we already have it
         if (!sprites.find(s => s.url === data.url)) {
