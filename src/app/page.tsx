@@ -34,7 +34,7 @@ export default function CodePlanetHome() {
 
         {/* Premium Dark Navbar */}
         <header className="h-16 bg-slate-900/80 border-b border-slate-800 flex items-center justify-between px-6 shrink-0 z-20 relative shadow-sm">
-          <div className="flex items-center gap-4">
+          <a href="/" className="flex items-center gap-4 hover:opacity-80 transition-opacity">
             <div className="w-10 h-10 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-xl flex items-center justify-center shadow-[0_0_20px_rgba(99,102,241,0.3)] border border-indigo-400/20">
               <Terminal className="text-white" size={20} strokeWidth={2.5} />
             </div>
@@ -44,7 +44,7 @@ export default function CodePlanetHome() {
                 <span className="px-2 py-0.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-[10px] text-indigo-300 uppercase tracking-widest font-bold">Engine</span>
               </h1>
             </div>
-          </div>
+          </a>
           
           <div className="flex items-center gap-4">
             <div className="hidden md:flex items-center gap-2 px-3 py-1.5 bg-slate-800/50 rounded-lg border border-slate-700 text-xs font-bold text-slate-300 shadow-inner">
