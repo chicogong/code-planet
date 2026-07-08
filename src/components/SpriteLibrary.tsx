@@ -25,28 +25,46 @@ export function SpriteLibrary() {
   const handleFetchFromHub = async () => {
     setIsFetching(true);
     try {
-      const rawData = await aimakeHub?.getItem("cross_planet_sprite");
-      const data = rawData as { url?: string; name?: string } | undefined;
+      const rawData = await aimakeHub?.getItem("aimake_backpack");
+      const backpack = Array.isArray(rawData) ? rawData : [];
       
-      if (data && data.url) {
-        // Check if we already have it
-        if (!sprites.find(s => s.url === data.url)) {
-           const newSprite = {
-             id: `hub-${Date.now()}`,
-             name: data.name || "星际素材",
-             url: data.url
-           };
-           setSprites(prev => [newSprite, ...prev]);
-           setSpriteImage(newSprite.url);
-        } else {
-           alert("该素材已经存在于你的库中啦！");
-        }
+      if (backpack.length > 0) {
+        setSprites(prev => {
+          const newSpritesList = [...prev];
+          let addedCount = 0;
+          
+          // Reverse loop to maintain the unshift order (newest first in backpack, so we add them in correct order)
+          for (let i = backpack.length - 1; i >= 0; i--) {
+            const asset = backpack[i];
+            if (asset.type === 'sprite' && asset.url) {
+              // Avoid duplicates
+              if (!newSpritesList.find(s => s.url === asset.url || s.id === asset.id)) {
+                newSpritesList.unshift({
+                  id: asset.id || `hub-${Date.now()}-${i}`,
+                  name: asset.name || "星际背包素材",
+                  url: asset.url
+                });
+                addedCount++;
+              }
+            }
+          }
+          
+          if (addedCount > 0) {
+            alert(`🎉 成功从背包同步了 ${addedCount} 个新素材！`);
+            // Automatically select the newest one
+            setSpriteImage(newSpritesList[0].url);
+          } else {
+            alert("没有发现新的未同步素材哦！");
+          }
+          
+          return newSpritesList;
+        });
       } else {
-        alert("星际空间站目前没有新的造物哦！请先在创作星球生成并发送。");
+        alert("你的星际大背包现在是空的哦！快去创作星球画几张卡牌吧！");
       }
     } catch (e) {
       console.error(e);
-      alert("连接空间站失败！");
+      alert("连接背包空间站失败！");
     } finally {
       setIsFetching(false);
     }
