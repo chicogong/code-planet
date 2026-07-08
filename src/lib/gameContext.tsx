@@ -142,6 +142,24 @@ export function GameProvider({ children }: { children: ReactNode }) {
       wait: async (ms: number) => {
         if (runId !== currentRunId) throw new Error("STOPPED");
         await delay(ms);
+      },
+      changeSprite: async (index: number) => {
+        if (runId !== currentRunId) throw new Error("STOPPED");
+        try {
+          const { aimakeHub } = await import("@/lib/aimake-hub-client");
+          aimakeHub?.init();
+          const raw = await aimakeHub?.getItem("aimake_backpack");
+          const backpack = Array.isArray(raw) ? raw : [];
+          const validSprites = backpack.filter((a: any) => a.type === 'sprite');
+          // Support 1-based indexing for kids
+          const item = validSprites[index - 1];
+          if (item && item.url) {
+             setSpriteState(prev => ({ ...prev, imageUrl: item.url }));
+             await delay(300);
+          }
+        } catch (e) {
+           console.error("Failed to load sprite from backpack", e);
+        }
       }
     };
 

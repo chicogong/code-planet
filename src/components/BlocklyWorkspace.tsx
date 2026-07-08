@@ -119,6 +119,15 @@ Blockly.defineBlocksWithJsonArray([
     "nextStatement": null,
     "colour": 120,
     "tooltip": "将角色重置到中心点"
+  },
+  {
+    "type": "aimake_change_sprite",
+    "message0": "换上背包里第 %1 个造物",
+    "args0": [{ "type": "field_number", "name": "INDEX", "value": 1, "min": 1, "precision": 1 }],
+    "previousStatement": null,
+    "nextStatement": null,
+    "colour": 160,
+    "tooltip": "从星际背包中选择一个创作好的角色换上"
   }
 ]);
 
@@ -165,6 +174,10 @@ javascriptGenerator.forBlock['aimake_wait'] = function(block: Blockly.Block) {
 javascriptGenerator.forBlock['aimake_reset'] = function() {
   return `await api.reset();\n`;
 };
+javascriptGenerator.forBlock['aimake_change_sprite'] = function(block: Blockly.Block) {
+  const index = block.getFieldValue('INDEX');
+  return `await api.changeSprite(${index});\n`;
+};
 
 const INITIAL_TOOLBOX = {
   kind: "categoryToolbox",
@@ -188,6 +201,7 @@ const INITIAL_TOOLBOX = {
       name: "外观与声音 (Looks & Sounds)",
       colour: 160,
       contents: [
+        { kind: "block", type: "aimake_change_sprite" },
         { kind: "block", type: "aimake_say" },
         { kind: "block", type: "aimake_play_sound" },
       ],
