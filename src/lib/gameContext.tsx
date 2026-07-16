@@ -150,7 +150,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
           aimakeHub?.init();
           const raw = await aimakeHub?.getItem("aimake_backpack");
           const backpack = Array.isArray(raw) ? raw : [];
-          const validSprites = backpack.filter((a: any) => a.type === 'sprite');
+          const validSprites = backpack.filter((a: { type: string; url?: string }) => a.type === 'sprite');
           // Support 1-based indexing for kids
           const item = validSprites[index - 1];
           if (item && item.url) {
