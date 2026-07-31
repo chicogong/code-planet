@@ -1,29 +1,45 @@
 @import "tailwindcss";
 
-@theme {
+:root {
+  --code-paper: #fffaf0;
+  --code-ink: #203044;
+  --code-blue: #3154c8;
+  --code-coral: #f15f42;
+  --code-mint: #55d6ad;
+  --code-yellow: #ffd166;
+}
+
+@theme inline {
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+html { background: var(--code-paper); }
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  min-width: 320px;
+  background: var(--code-paper);
+  color: var(--code-ink);
+  font-family: var(--font-geist-sans), "PingFang SC", "Microsoft YaHei", sans-serif;
 }
 
-/* Fix blockly widget div stacking context if needed */
-.blocklyWidgetDiv {
-  z-index: 99999 !important;
+.stage-grid {
+  background-color: #3154c8;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.13) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.13) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.blocklyWidgetDiv { z-index: 99999 !important; }
+.blocklyToolboxDiv { background: #eef2f7 !important; border-right: 2px solid var(--code-ink); }
+.blocklyTreeRow { height: auto !important; min-height: 48px; margin: 4px 6px !important; border-radius: 10px; padding: 12px 8px !important; }
+.blocklyTreeLabel { color: var(--code-ink) !important; font-family: var(--font-geist-sans), sans-serif !important; font-size: 13px !important; font-weight: 800 !important; }
+.blocklyTreeSelected .blocklyTreeLabel { color: white !important; }
+.blocklyFlyoutBackground { fill: #f8fafc !important; fill-opacity: 0.98 !important; }
+.blocklyMainBackground { stroke: none !important; }
+
+button, a { touch-action: manipulation; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }

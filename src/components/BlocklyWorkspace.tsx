@@ -184,7 +184,7 @@ const INITIAL_TOOLBOX = {
   contents: [
     {
       kind: "category",
-      name: "动作 (Motion)",
+      name: "动作",
       colour: 230,
       contents: [
         { kind: "block", type: "aimake_move_steps" },
@@ -198,7 +198,7 @@ const INITIAL_TOOLBOX = {
     },
     {
       kind: "category",
-      name: "外观与声音 (Looks & Sounds)",
+      name: "外观与声音",
       colour: 160,
       contents: [
         { kind: "block", type: "aimake_change_sprite" },
@@ -208,7 +208,7 @@ const INITIAL_TOOLBOX = {
     },
     {
       kind: "category",
-      name: "控制 (Control)",
+      name: "控制",
       colour: 120,
       contents: [
         { kind: "block", type: "aimake_wait" },
@@ -230,10 +230,11 @@ export function BlocklyWorkspace() {
     if (!workspaceRef.current) {
       workspaceRef.current = Blockly.inject(blocklyDiv.current, {
         toolbox: INITIAL_TOOLBOX,
-        grid: { spacing: 20, length: 3, colour: "#ccc", snap: true },
+        sounds: false,
+        grid: { spacing: 20, length: 3, colour: "#a9b7c5", snap: true },
         trashcan: true,
         move: { scrollbars: true, drag: true, wheel: true },
-        zoom: { controls: true, wheel: true, startScale: 1.0, maxScale: 3, minScale: 0.3, scaleSpeed: 1.2 },
+        zoom: { controls: true, wheel: true, startScale: 0.9, maxScale: 2, minScale: 0.45, scaleSpeed: 1.2 },
       });
 
       workspaceRef.current.addChangeListener(() => {
@@ -268,14 +269,32 @@ export function BlocklyWorkspace() {
         } catch (e) {
           console.error("Failed to load workspace from hash", e);
         }
+      } else {
+        const starterXml = `
+          <xml xmlns="https://developers.google.com/blockly/xml">
+            <block type="aimake_say" x="44" y="42">
+              <field name="TEXT">准备出发！</field>
+              <next>
+                <block type="aimake_move_right">
+                  <field name="STEPS">80</field>
+                </block>
+              </next>
+            </block>
+          </xml>`;
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(starterXml, "text/xml");
+        Blockly.Xml.domToWorkspace(doc.documentElement, workspaceRef.current);
       }
 
       const handleResize = () => {
         if (workspaceRef.current) Blockly.svgResize(workspaceRef.current);
       };
       window.addEventListener("resize", handleResize);
+      const resizeObserver = new ResizeObserver(handleResize);
+      resizeObserver.observe(blocklyDiv.current);
       return () => {
         window.removeEventListener("resize", handleResize);
+        resizeObserver.disconnect();
         if (workspaceRef.current) {
           workspaceRef.current.dispose();
           workspaceRef.current = null;
@@ -285,7 +304,7 @@ export function BlocklyWorkspace() {
   }, [setGeneratedCode]);
 
   return (
-    <div className="w-full h-full relative">
+    <div className="relative h-full w-full" aria-label="积木编程画布">
       <div ref={blocklyDiv} className="absolute inset-0" />
     </div>
   );

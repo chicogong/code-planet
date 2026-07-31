@@ -14,10 +14,8 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Code Planet | 编程星球",
-  description: "A block-based coding game environment for Aimake Universe.",
+  description: "面向孩子的任务式积木编程工坊：搭积木、运行程序、观察角色变化。",
 };
-
-import { AimakeOrbit } from "@/components/AimakeOrbit";
 
 export default function RootLayout({
   children,
@@ -26,12 +24,11 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="zh-CN"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         {children}
-        <AimakeOrbit />
       </body>
     </html>
   );
