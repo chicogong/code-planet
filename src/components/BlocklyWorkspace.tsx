@@ -251,7 +251,7 @@ export function BlocklyWorkspace() {
             const encoded = btoa(encodeURIComponent(xmlText));
             window.history.replaceState(null, "", "#" + encoded);
           }
-        } catch (_e) {
+        } catch {
           // Ignore serialization errors during active dragging
         }
       });

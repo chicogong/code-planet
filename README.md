@@ -1,41 +1,29 @@
-<div align="center">
-  <h1>🪐 Code Planet (编程星球)</h1>
-  <p><strong>把故事和卡片变成可以玩的互动作品，培养顺序、条件、循环和调试思维。</strong></p>
+# Code Planet（编程星球）
 
-  [![Next.js](https://img.shields.io/badge/Next.js-15-black?style=flat&logo=next.js)](#)
-  [![Blockly](https://img.shields.io/badge/Google-Blockly-4285F4?style=flat&logo=google)](#)
-  [![License](https://img.shields.io/badge/License-MIT-blue.svg)](#)
-</div>
+[code.aimake.cc](https://code.aimake.cc) 是 Aimake 的积木编程实验工具。孩子可以组合动作、外观、声音、等待与重复积木，在本地舞台上运行一个小程序。
 
----
+## 当前能力与边界
 
-Code Planet（编程星球）是 **[Aimake Universe（爱创星球）](https://aimake.cc)** 旗下的开源青少年编程工具。我们基于无后端的纯本地架构，结合 Blockly 积木和无数据库的 URL Hash 分享方案，为 7 岁以上儿童提供极简的游戏开发体验。
+- 基于 Blockly 的积木编辑器和本地预览舞台。
+- 支持移动、旋转、边缘反弹、说话、简单音效、等待、重置与重复。
+- 工作区保存在 URL Hash 中，可复制链接分享；链接会包含积木内容，产品不提供云端作品库。
+- 可从 Aimake Hub 读取已有角色素材；Hub 不可用时仍可使用默认火箭。
+- 当前是功能原型，不包含课程体系、条件判断、变量、作品审核或学习进度评估。
 
-## 🌟 核心特色
+## 运行安全
 
-- **基于 Blockly**: 直观的积木式拖拽编程，快速掌握事件、控制流与变量。
-- **URL Hash 无服务器分享**: 创作完游戏后无需保存数据库，整个代码和状态压缩在链接中，复制即可直接发给朋友玩。
-- **本地优先与无界漫游**: 所有素材和组件完全跑在本地浏览器，安全、纯净。
+每次运行由独立 `RunController` 标识。停止后，旧异步步骤不能结束或覆盖后来启动的新程序。Hub 客户端只接受精确来源与对应 iframe 的消息，并设置 3 秒超时。
 
-## 🚀 快速启动
-
-本应用使用 Next.js 15+ (App Router) 构建。
+## 本地开发与验证
 
 ```bash
-# 安装依赖
 npm install
-
-# 启动开发服务器
 npm run dev
+npm run lint
+npm test
+npm run build
 ```
 
-在浏览器中打开 [http://localhost:3000](http://localhost:3000) 即可预览。
+## 技术栈
 
-## 🤝 参与贡献
-
-你可以自由开发新的 Blockly 积木块或游戏画布引擎。请遵循仓库根目录的全局 `AGENTS.md` 规范。
-
----
-<div align="center">
-  <em>© 2026 Aimake Labs. Built with AI & Love.</em>
-</div>
+Next.js 16 · React 19 · Blockly 13 · Tailwind CSS 4

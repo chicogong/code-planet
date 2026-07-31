@@ -21,6 +21,7 @@ export function GameStage() {
           <button 
             onClick={runCode}
             disabled={isRunning}
+            aria-label="运行积木程序"
             className={cn(
               "w-8 h-8 rounded-lg flex items-center justify-center transition-all",
               isRunning 
@@ -33,6 +34,7 @@ export function GameStage() {
           <button 
             onClick={stopCode}
             disabled={!isRunning}
+            aria-label="停止程序"
             className={cn(
               "w-8 h-8 rounded-lg flex items-center justify-center transition-all",
               !isRunning 

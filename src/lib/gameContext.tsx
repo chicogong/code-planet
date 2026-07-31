@@ -1,6 +1,7 @@
 "use client";
 
-import React, { createContext, useContext, useState, ReactNode, useCallback } from "react";
+import React, { createContext, useContext, useState, ReactNode, useCallback, useRef } from "react";
+import { RunController } from "@/lib/runController";
 
 type SpriteState = {
   x: number;
@@ -29,7 +30,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
   const [spriteState, setSpriteState] = useState<SpriteState>({ x: 0, y: 0, direction: 0, speech: null, imageUrl: null });
   const [generatedCode, setGeneratedCode] = useState<string>("");
   const [isRunning, setIsRunning] = useState(false);
-  const [runId, setRunId] = useState(0); // Used to cancel previous runs
+  const runControllerRef = useRef(new RunController());
 
   const resetState = useCallback(() => {
     setSpriteState(prev => ({ ...prev, x: 0, y: 0, direction: 0, speech: null }));
@@ -40,35 +41,41 @@ export function GameProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const runCode = useCallback(async () => {
-    if (isRunning) return;
+    const currentRunId = runControllerRef.current.begin();
+    if (currentRunId === null) return;
     setIsRunning(true);
     resetState();
-    
-    const currentRunId = Date.now();
-    setRunId(currentRunId);
+
+    const assertActive = () => {
+      if (!runControllerRef.current.isActive(currentRunId)) throw new Error("STOPPED");
+    };
+    const waitForStep = async (ms: number) => {
+      await delay(ms);
+      assertActive();
+    };
 
     // Define the API injected into the sandbox
     const api = {
       move: async (dx: number, dy: number) => {
-        if (runId !== currentRunId) throw new Error("STOPPED");
+        assertActive();
         setSpriteState(prev => ({ ...prev, x: prev.x + dx, y: prev.y + dy }));
-        await delay(300); // Animation delay
+        await waitForStep(300); // Animation delay
       },
       moveSteps: async (steps: number) => {
-        if (runId !== currentRunId) throw new Error("STOPPED");
+        assertActive();
         setSpriteState(prev => {
           const rad = prev.direction * (Math.PI / 180);
           return { ...prev, x: prev.x + steps * Math.cos(rad), y: prev.y + steps * Math.sin(rad) };
         });
-        await delay(300);
+        await waitForStep(300);
       },
       turn: async (degrees: number) => {
-        if (runId !== currentRunId) throw new Error("STOPPED");
+        assertActive();
         setSpriteState(prev => ({ ...prev, direction: (prev.direction + degrees) % 360 }));
-        await delay(300);
+        await waitForStep(300);
       },
       bounceIfOnEdge: async () => {
-        if (runId !== currentRunId) throw new Error("STOPPED");
+        assertActive();
         setSpriteState(prev => {
           let newX = prev.x;
           let newY = prev.y;
@@ -85,16 +92,16 @@ export function GameProvider({ children }: { children: ReactNode }) {
 
           return bounced ? { ...prev, x: newX, y: newY, direction: newDir } : prev;
         });
-        await delay(100);
+        await waitForStep(100);
       },
       say: async (text: string) => {
-        if (runId !== currentRunId) throw new Error("STOPPED");
+        assertActive();
         setSpriteState(prev => ({ ...prev, speech: text }));
-        await delay(1500); // Keep speech bubble for a bit
+        await waitForStep(1500); // Keep speech bubble for a bit
         setSpriteState(prev => ({ ...prev, speech: null }));
       },
       playSound: async (soundId: string) => {
-        if (runId !== currentRunId) throw new Error("STOPPED");
+        assertActive();
         try {
           const WebAudioContext = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
           const ctx = new WebAudioContext();
@@ -110,7 +117,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
             osc.start();
             gain.gain.exponentialRampToValueAtTime(0.00001, ctx.currentTime + 0.3);
             osc.stop(ctx.currentTime + 0.3);
-            await delay(300);
+            await waitForStep(300);
           } else if (soundId === "pop") {
             osc.type = "sine";
             osc.frequency.setValueAtTime(150, ctx.currentTime);
@@ -119,7 +126,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
             osc.start();
             gain.gain.exponentialRampToValueAtTime(0.00001, ctx.currentTime + 0.1);
             osc.stop(ctx.currentTime + 0.1);
-            await delay(100);
+            await waitForStep(100);
           } else if (soundId === "coin") {
             osc.type = "square";
             osc.frequency.setValueAtTime(987.77, ctx.currentTime); // B5
@@ -128,23 +135,23 @@ export function GameProvider({ children }: { children: ReactNode }) {
             osc.start();
             gain.gain.exponentialRampToValueAtTime(0.00001, ctx.currentTime + 0.4);
             osc.stop(ctx.currentTime + 0.4);
-            await delay(400);
+            await waitForStep(400);
           }
         } catch (e) {
           console.log("Audio play failed", e);
         }
       },
       reset: async () => {
-        if (runId !== currentRunId) throw new Error("STOPPED");
+        assertActive();
         resetState();
-        await delay(300);
+        await waitForStep(300);
       },
       wait: async (ms: number) => {
-        if (runId !== currentRunId) throw new Error("STOPPED");
-        await delay(ms);
+        assertActive();
+        await waitForStep(ms);
       },
       changeSprite: async (index: number) => {
-        if (runId !== currentRunId) throw new Error("STOPPED");
+        assertActive();
         try {
           const { aimakeHub } = await import("@/lib/aimake-hub-client");
           aimakeHub?.init();
@@ -155,7 +162,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
           const item = validSprites[index - 1];
           if (item && item.url) {
              setSpriteState(prev => ({ ...prev, imageUrl: item.url }));
-             await delay(300);
+             await waitForStep(300);
           }
         } catch (e) {
            console.error("Failed to load sprite from backpack", e);
@@ -177,12 +184,12 @@ export function GameProvider({ children }: { children: ReactNode }) {
         console.error("Execution error:", e);
       }
     } finally {
-      setIsRunning(false);
+      if (runControllerRef.current.finish(currentRunId)) setIsRunning(false);
     }
-  }, [generatedCode, isRunning, resetState, runId]);
+  }, [generatedCode, resetState]);
 
   const stopCode = useCallback(() => {
-    setRunId(0); // Break current execution by invalidating runId
+    runControllerRef.current.stop();
     setIsRunning(false);
     resetState();
   }, [resetState]);
