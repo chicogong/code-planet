@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { Blocks, CheckCircle2, Home, Play, Share2, Shapes, Sparkles } from "lucide-react";
@@ -37,12 +38,10 @@ function CodeWorkshop() {
       <header className="sticky top-0 z-40 border-b-2 border-[var(--code-ink)] bg-[color:rgba(255,252,242,0.96)]">
         <div className="mx-auto flex min-h-16 max-w-[1600px] items-center justify-between gap-3 px-3 py-2 sm:px-5">
           <Link href="/" className="flex min-w-0 items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#ffd166]">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--code-blue)] text-white shadow-[0_3px_0_#18275c]">
-              <Blocks size={22} aria-hidden="true" />
-            </span>
+            <Image src="/brand/aimake-symbol.png" alt="" width={40} height={40} className="h-10 w-10 shrink-0 object-contain" priority />
             <span>
-              <span className="block text-lg font-black leading-none tracking-tight sm:text-xl">编程星球</span>
-              <span className="mt-1 block font-mono text-[9px] font-black uppercase tracking-[0.22em] text-[#526071]">火箭工坊</span>
+              <span className="block text-lg font-black leading-none tracking-tight sm:text-xl">Code Planet</span>
+              <span className="mt-1 block font-mono text-[9px] font-black uppercase tracking-[0.18em] text-[#526071]">积木火箭工坊 · Aimake</span>
             </span>
           </Link>
 

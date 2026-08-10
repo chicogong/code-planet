@@ -34,10 +34,11 @@ export function GameStage() {
             {spriteState.speech ? (
               <motion.div initial={{ opacity: 0, y: 8, scale: 0.95 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} className="absolute -top-16 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-xl border-2 border-[var(--code-ink)] bg-white px-4 py-2 text-sm font-black text-[var(--code-ink)] shadow-[0_3px_0_var(--code-ink)]">
                 {spriteState.speech}
+                <span className="absolute -bottom-2 left-1/2 h-4 w-4 -translate-x-1/2 rotate-45 border-b-2 border-r-2 border-[var(--code-ink)] bg-white" aria-hidden="true" />
               </motion.div>
             ) : null}
           </AnimatePresence>
-          <motion.div className="relative z-0 flex h-24 w-24 select-none items-center justify-center overflow-hidden rounded-[2rem] border-2 border-white/60 bg-white/15 text-5xl shadow-[0_8px_30px_rgba(15,30,80,0.28)]" animate={{ rotate: spriteState.direction }} transition={{ type: "spring", stiffness: 300, damping: 20 }}>
+          <motion.div className="relative z-0 flex h-24 w-24 select-none items-center justify-center overflow-hidden rounded-[2rem] border-2 border-white/70 bg-white/15 text-5xl shadow-[0_5px_0_var(--code-ink)]" animate={{ rotate: spriteState.direction }} transition={{ type: "spring", stiffness: 300, damping: 20 }}>
             {spriteState.imageUrl ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={spriteState.imageUrl} alt="当前编程角色" width={96} height={96} className="h-full w-full object-cover" />
